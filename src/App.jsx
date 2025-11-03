@@ -1,8 +1,7 @@
 import React, { useState, useMemo } from 'react'
-import MovieList from './components/MovieList'
-import AddMovie from './components/AddMovie'
-import TitleFilter from './components/Filter/Title'
-import RateFilter from './components/Filter/Rate'
+import { Routes, Route } from 'react-router-dom'
+import Home from './components/Home'
+import MovieDetail from './components/MovieDetail'
 import './App.css'
 
 function App() {
@@ -11,19 +10,22 @@ function App() {
       title: "The Shawshank Redemption",
       description: "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.",
       posterURL: "https://m.media-amazon.com/images/M/MV5BNDE3ODcxYzMtY2YzZC00NmNlLWJiNDMtZDViZWM2MzIxZDYwXkEyXkFqcGdeQXVyNjAwNDUxODI@._V1_.jpg",
-      rating: 5
+      rating: 5,
+      trailer: "https://www.youtube.com/embed/6hB3S9bIaco"
     },
     {
       title: "The Godfather",
       description: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.",
       posterURL: "https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmUtYTAwNi00MTYxLWJmNWYtYzZlODY3ZTk3OTFlXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_.jpg",
-      rating: 5
+      rating: 5,
+      trailer: "https://www.youtube.com/embed/UaVTIH8mujA"
     },
     {
       title: "The Dark Knight",
       description: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
       posterURL: "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_.jpg",
-      rating: 4
+      rating: 4,
+      trailer: "https://www.youtube.com/embed/EXeTwQWrcwY"
     }
   ])
 
@@ -56,23 +58,26 @@ function App() {
       </header>
 
       <main className="app-main">
-        <div className="filters-section">
-          <TitleFilter 
-            titleFilter={titleFilter}
-            onTitleFilterChange={setTitleFilter}
+        <Routes>
+          <Route 
+            path="/" 
+            element={
+              <Home 
+                filteredMovies={filteredMovies}
+                titleFilter={titleFilter}
+                setTitleFilter={setTitleFilter}
+                rateFilter={rateFilter}
+                setRateFilter={setRateFilter}
+                onAddMovie={addMovie}
+                onDeleteMovie={deleteMovie}
+              />
+            } 
           />
-          <RateFilter 
-            rateFilter={rateFilter}
-            onRateFilterChange={setRateFilter}
+          <Route 
+            path="/movie/:movieTitle" 
+            element={<MovieDetail movies={movies} />} 
           />
-        </div>
-
-        <AddMovie onAddMovie={addMovie} />
-        
-        <MovieList 
-          movies={filteredMovies}
-          onDeleteMovie={deleteMovie}
-        />
+        </Routes>
       </main>
     </div>
   )

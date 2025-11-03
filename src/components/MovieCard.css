@@ -6,6 +6,7 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   max-width: 300px;
   margin: 10px;
+  cursor: pointer;
 }
 
 .movie-card:hover {

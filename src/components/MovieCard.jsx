@@ -1,11 +1,25 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 import './MovieCard.css'
 
 const MovieCard = ({ movie, onDelete }) => {
   const { title, description, posterURL, rating } = movie
+  const navigate = useNavigate()
+
+  const getMovieSlug = (title) => {
+    return title.toLowerCase().replace(/\s+/g, '-')
+  }
+
+  const handleCardClick = (e) => {
+    // Don't navigate if clicking the delete button
+    if (e.target.closest('.delete-btn')) {
+      return
+    }
+    navigate(`/movie/${getMovieSlug(title)}`)
+  }
 
   return (
-    <div className="movie-card">
+    <div className="movie-card" onClick={handleCardClick}>
       <div className="movie-poster">
         <img src={posterURL} alt={title} />
       </div>
@@ -26,7 +40,13 @@ const MovieCard = ({ movie, onDelete }) => {
           </div>
           <span className="rating-number">({rating}/5)</span>
         </div>
-        <button className="delete-btn" onClick={() => onDelete(movie)}>
+        <button 
+          className="delete-btn" 
+          onClick={(e) => {
+            e.stopPropagation()
+            onDelete(movie)
+          }}
+        >
           Delete
         </button>
       </div>

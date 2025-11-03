@@ -6,7 +6,8 @@ const AddMovie = ({ onAddMovie }) => {
     title: '',
     description: '',
     posterURL: '',
-    rating: 1
+    rating: 1,
+    trailer: ''
   })
 
   const handleChange = (e) => {
@@ -25,7 +26,8 @@ const AddMovie = ({ onAddMovie }) => {
         title: '',
         description: '',
         posterURL: '',
-        rating: 1
+        rating: 1,
+        trailer: ''
       })
     }
   }
@@ -80,6 +82,24 @@ const AddMovie = ({ onAddMovie }) => {
             className="form-input"
             required
           />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="trailer" className="form-label">
+            Trailer Embed URL
+          </label>
+          <input
+            type="url"
+            id="trailer"
+            name="trailer"
+            value={formData.trailer}
+            onChange={handleChange}
+            placeholder="Enter YouTube embed URL (e.g., https://www.youtube.com/embed/VIDEO_ID)"
+            className="form-input"
+          />
+          <small className="form-hint">
+            Get embed URL from YouTube: Share → Embed → Copy src URL
+          </small>
         </div>
 
         <div className="form-group">
